@@ -1,0 +1,80 @@
+#include<iostream>
+using namespace std;
+struct Camera
+{
+    float megapixel;
+};
+struct Mobile
+{
+    Camera CAM;//Nested
+    float price;
+};
+void Analyze_Mobiles(Mobile m[], int size)
+{
+    cout<<"===Mobile menu===\n";
+    float max_Price = m[0].price;
+    float Max_Megapixel = m[0].CAM.megapixel;
+    float total_price = 0;
+    int index = 0;
+    int Count_50_MP = 0;
+
+    for(int i = 0; i < size; i++)
+    {
+        cout<<"\nMobile: "<<i + 1<<endl;
+        cout<<"Camera MP: "<<m[i].CAM.megapixel<<endl;
+        cout<<"Price: "<<m[i].price<<endl;
+
+        if(m[i].price > max_Price)
+        {
+            max_Price = m[i].price;
+            index = i;
+        }
+        if(m[i].CAM.megapixel > Max_Megapixel)
+        {
+            Max_Megapixel = m[i].CAM.megapixel;
+        }
+        if(m[i].CAM.megapixel >= 50)
+        {
+            Count_50_MP++;
+        }
+        total_price += m[i].price;
+    }
+        cout<<"\nMost expensive mobile: "<<endl;
+        cout<<"Camera MP:"<<m[index].CAM.megapixel<<endl;
+        cout<<"Prices: "<<m[index].price<<endl;
+        cout<<"Highest camera megapixel: "<<Max_Megapixel<<endl;
+        cout<<"Average Price: "<<total_price / size <<endl;
+        cout<<"Mobiles with camera >= 50MP: "<<Count_50_MP<<endl;
+}
+int main()
+{
+    const int SIZE = 5;
+    Mobile mobiles[SIZE];
+    for (int i = 0; i < SIZE; i++)
+    {
+        cout<<"Enter details of mobile:"<< i + 1<<endl;
+        do
+        {
+            cout<<"\nEnter camera megapixel: ";
+            cin>>mobiles[i].CAM.megapixel;
+
+            if(mobiles[i].CAM.megapixel <= 0)
+            {
+                cout<<"Invalid!"<<endl;
+            }
+        } while (mobiles[i].CAM.megapixel < 0);
+
+         do
+        {
+            cout<<"\nEnter price (>=0): ";
+            cin>>mobiles[i].price;
+
+            if(mobiles[i].price <= 0)
+            {
+                cout<<"Invalid!"<<endl;
+            }
+        } while (mobiles[i].price < 0);
+    }
+    Analyze_Mobiles(mobiles, SIZE);
+    return 0;
+}
